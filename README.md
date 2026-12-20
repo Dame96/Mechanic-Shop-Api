@@ -1,4 +1,4 @@
-MECHANIC SHOP-API
+**MECHANIC SHOP-API**
 
 A RESTful API built with Flask, SQLAlchemy, Marshmallow, and the Application Factory Pattern to manage a mechanic shop system.
 
@@ -16,104 +16,27 @@ Inventory ↔ Service Ticket assignments (Many-to-Many relationship)
 
 Authenticated customer access using JWT
 
-TECH STACK:
+**TECH STACK:**
 
-Flask
+- Flask
 
-Flask-SQLAlchemy
+- Flask-SQLAlchemy
 
-SQLAlchemy (DeclarativeBase)
+- FLask-SQLAlchemy (DeclarativeBase)
 
-Flask-Marshmallow
+- Flask-Marshmallow
 
-Swagger UI (API documentation and interactive testing)
+- Swagger UI (API documentation and interactive testing)
 
-unittest (Python standard library for testing)
+- unittest (Python standard library for testing)
 
-Flask-JWT-Extended (JWT authentication)
+- Flask-JWT-Extended (JWT authentication)
 
-Flask-Caching (performance optimization)
+- Flask-Caching (performance optimization)
 
-Flask-Limiter (rate limiting and abuse protection)
+- Flask-Limiter (rate limiting and abuse protection)
 
-Application Factory Pattern
-
-Blueprint Architecture
-
-
-DATABASE MODELS:
-
-Customer:
-
-id (Primary Key)
-
-name
-
-email
-
-phone
-
-password (hashed)
-
-One-to-Many → Service Tickets
-
-Mechanic:
-
-id (Primary Key)
-
-name
-
-email
-
-phone
-
-salary
-
-Many-to-Many → Service Tickets
-
-Service Ticket:
-
-id (Primary Key)
-
-vin
-
-service_date
-
-service_desc
-
-customer_id (Foreign Key)
-
-Many-to-Many → Mechanics
-
-Many-to-Many → Inventory
-
-Inventory:
-
-id (Primary Key)
-
-name
-
-description
-
-price
-
-quantity
-
-Many-to-Many → Service Tickets
-
-Junction Tables:
-
-service_mechanics
-
-ticket_id (Foreign Key)
-
-mechanic_id (Foreign Key)
-
-service_inventory
-
-ticket_id (Foreign Key)
-
-inventory_id (Foreign Key)
+**Design Pattern: Application Factory Pattern** 
 
 Setup Instructions
 Clone the Repository
@@ -121,12 +44,12 @@ git clone https://github.com/your-username/mechanic-shop-api.git
 cd mechanic-shop-api
 Create Virtual Environment:
 
-Mac / Linux:
+**Mac / Linux:**
 
 python3 -m venv venv
 source venv/bin/activate
 
-Windows:
+**Windows:**
 
 python -m venv venv
 venv\Scripts\activate
@@ -171,14 +94,14 @@ python run.py
 Server will run at:
 
 http://127.0.0.1:5000
-API Documentation (Swagger UI)
+**API Documentation (Swagger UI)**
 
 Swagger UI has been integrated to provide interactive API documentation.
 
 Access it at:
 
 http://127.0.0.1:5000/swagger
-Authentication (JWT)
+**Authentication (JWT)**
 
 JWT authentication is implemented for protected routes such as customer registration and login.
 
@@ -199,7 +122,7 @@ Speeds up repeated requests
 
 Configurable via config.py
 
-Rate Limiting
+**Rate Limiting**
 
 Rate limiting is implemented using Flask-Limiter to prevent abuse and ensure API stability.
 
@@ -209,111 +132,8 @@ Protects endpoints from being overwhelmed
 
 Configurable per route or globally
 
-API Endpoints
-Mechanic Routes
 
-URL Prefix: /mechanics
-
-POST /
-
-GET /
-
-PUT /<int:id>
-
-DELETE /<int:id>
-
-Service Ticket Routes
-
-URL Prefix: /service-tickets
-
-POST /
-
-GET /
-
-PUT /assign-mechanic/<mechanic_id>
-
-PUT /remove-mechanic/<mechanic_id>
-
-PUT /add-inventory/<inventory_id>
-
-PUT /remove-inventory/<inventory_id>
-
-Customer Routes
-
-URL Prefix: /customers
-
-POST /register
-
-POST /login
-
-GET /
-
-PUT /<int:id>
-
-DELETE /<int:id>
-
-Inventory Routes
-
-URL Prefix: /inventory
-
-POST /
-
-GET /
-
-PUT /<int:id>
-
-DELETE /<int:id>
-
-Key Concepts Implemented
-Application Factory Pattern
-
-App created using create_app()
-
-Blueprints registered in app/__init__.py
-
-Blueprint Architecture
-
-Each resource contains:
-
-routes.py
-
-schemas.py
-
-SQLAlchemy Relationships
-
-One-to-Many (Customer → Service Tickets)
-
-Many-to-Many (Mechanics ↔ Service Tickets)
-
-Many-to-Many (Inventory ↔ Service Tickets)
-
-Authentication
-
-JWT-based authentication
-
-Token generation via encode_token
-
-Protected routes using JWT
-
-Performance Optimization
-
-Flask-Caching for improved response times
-
-Reduced redundant database queries
-
-API Protection
-
-Flask-Limiter for rate limiting
-
-Prevents excessive or abusive requests
-
-Marshmallow Schemas
-
-SQLAlchemyAutoSchema used
-
-Handles serialization and validation
-
-Testing
+**Testing**
 
 Testing is implemented using Python’s built-in unittest module.
 
