@@ -25,7 +25,10 @@ def create_mechanic():
     new_mechanic = Mechanic(**mechanic_data) #unpacks dictionary directly into our customer model
     db.session.add(new_mechanic)
     db.session.commit()
-    return mechanic_schema.jsonify(new_mechanic), 201
+    return {
+        "messgae": "mechanic successfully created!", 
+        "mechanic": mechanic_schema.jsonify(new_mechanic)
+    }, 201 # returning successs message and new entry to the database.
 
 
 #===Get All Mechanics===#
