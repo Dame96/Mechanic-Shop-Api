@@ -27,7 +27,7 @@ class TestMechanic(unittest.TestCase):
 
         response = self.client.post('/mechanics/', json=mechanic_payload)
         self.assertEqual(response.status_code, 201)
-        self.assertEqual(response.json['name'], "MechanicTwo")
+        self.assertEqual(response.json['mechanic']['name'], "MechanicTwo")
 
 
     def test_get_mechanics(self):
