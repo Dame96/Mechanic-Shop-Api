@@ -27,7 +27,7 @@ def create_mechanic():
     db.session.commit()
     return {
         "messgae": "mechanic successfully created!", 
-        "mechanic": mechanic_schema.jsonify(new_mechanic)
+        "mechanic": mechanic_schema.dump(new_mechanic)
     }, 201 # returning successs message and new entry to the database.
 
 
