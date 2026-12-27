@@ -5,6 +5,7 @@ from .blueprints.customers import customers_bp
 from .blueprints.mechanics import mechanics_bp
 from .blueprints.service_ticket import service_ticket_bp
 from .blueprints.inventory import inventory_bp
+from .blueprints.main import main_bp
 from flask_swagger_ui import get_swaggerui_blueprint
 
 SWAGGER_URL = '/api/docs' # URL for exposing Swagger UI
@@ -42,6 +43,7 @@ def create_app(config_name):
     app.register_blueprint(service_ticket_bp, url_prefix='/service-tickets')
     app.register_blueprint(inventory_bp, url_prefix='/inventory')
     app.register_blueprint(swaggerui_blueprint, url_prefix=SWAGGER_URL)
+    app.register_blueprint(main_bp)
 
 
     return app
