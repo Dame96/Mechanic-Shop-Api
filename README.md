@@ -161,3 +161,9 @@ Insomnia
 Example:
 
 curl http://127.0.0.1:5000/mechanics/
+
+
+***DEPLOYMENT TO PRODUCTION***
+
+Check it out live on render:
+- https://mechanic-shop-api-4qa1.onrender.com/
